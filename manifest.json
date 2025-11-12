@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Bug Tracker",
+  "version": "1.0",
+  "description": "Tool for tracking bugs with screenshots and screen recordings",
+  "permissions": [
+    "offscreen",
+    "activeTab",
+    "scripting",
+    "storage",
+    "desktopCapture",
+    "tabCapture",
+    "downloads",
+    "webNavigation"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/favicon.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["panel.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

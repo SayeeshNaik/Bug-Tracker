@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bug-panel">
+      <div>
+        
+        <div class="header">
+          <div class="title">
+            <img src="icons/favicon.png" alt="icon" height="25" />
+            <h2>Element Tracker</h2>
+          </div>
+
+          <label class="switch">
+            <input type="checkbox" id="toggleExtension" class="extension-input" />
+            <span class="slider round"></span>
+          </label>
+        </div>
+
+        <span
+          style="
+            border-bottom: 3px double black;
+            padding-right: 100%;
+            margin-top: 0px;
+            margin-bottom: 5px;
+          "
+        ></span>
+      </div>
+
+      <div class="freeze-checkbox-container">
+        <label class="freeze-checkbox">
+          <input
+            type="checkbox"
+            id="isScreenFreezed"
+            class="extension-input"
+            checked
+          />
+          <span class="checkmark"></span>
+          <span class="checkbox-label">Freeze Screen</span>
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label for="bugTitle">Bug Title:</label>
+        <input
+          type="text"
+          id="bugTitle"
+          class="extension-input"
+          placeholder="Enter bug title"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="bugDescription">Bug Description:</label>
+        <textarea
+          id="bugDescription"
+          rows="4"
+          class="extension-input"
+          placeholder="Describe the bug..."
+        ></textarea>
+      </div>
+
+      <div class="button-group">
+        <button id="captureScreenshot" style="background-color: #57606a">
+          Capture Screenshot
+        </button>
+        <button id="addNewBug">Add New +</button> <br />
+      </div>
+
+      <div class="attachments">
+        <h3>Attachments</h3>
+        <div id="attachmentList"></div>
+      </div>
+
+      <div class="saved-reports">
+        <h3>Saved Reports</h3>
+        <div id="savedReports"></div>
+      </div>
+
+      <div class="report-info">
+        <span
+          style="
+            border-bottom: 3px double black;
+            padding-right: 100%;
+            margin-top: 5px;
+            margin-bottom: 5px;
+          "
+        ></span>
+        <h3><b>Report Name:</b></h3>
+        <input id="report-name" class="extension-input" />
+
+        <h3><b>Select Theme:</b></h3>
+        <select name="theme" id="theme">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </div>
+
+      <button id="generateDocument" class="generate-btn">
+        Generate Document
+      </button>
+    </div>
+
+    <script src="panel.js"></script>
+  </body>
+</html>

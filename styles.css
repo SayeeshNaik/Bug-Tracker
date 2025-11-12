@@ -1,0 +1,398 @@
+.toggle-container {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  min-width: 200px;
+}
+
+#toggleLabel {
+  margin-left: 12px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.title h2 {
+  margin-top: 15px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #4caf50;
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+input:checked + .slider {
+  animation: pulse 0.5s;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(76, 175, 80, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+  }
+}
+
+.round {
+  border-radius: 34px;
+}
+
+.round:before {
+  border-radius: 50%;
+}
+
+.switch:hover .slider {
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+input:checked:hover + .slider {
+  background-color: #45a049;
+}
+
+/* -------------------------- */
+
+/* Panel styles */
+.bug-panel {
+  padding: 20px;
+  padding-top: 25px;
+  font-family: Arial, sans-serif;
+  background-image: linear-gradient(
+    to right bottom,
+    #e9ffee,
+    #e1fef2,
+    #dcfcf7,
+    #d9fafc,
+    #d8f7ff
+  );
+  min-height: 95vh;
+}
+
+.bug-panel h2 {
+  color: #333;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-group .extension-input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.button-group button {
+  flex: 1;
+  padding: 10px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.button-group button:hover {
+  background-color: #45a049;
+  transition: 0.2s;
+  box-shadow: 5px 5px 5px rgb(255, 255, 255);
+}
+.attachment img {
+  max-height: none;
+}
+
+.attachments {
+  margin-bottom: 20px;
+}
+
+.attachment-item {
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #eee;
+  border-radius: 4px;
+}
+
+.generate-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #0550ae;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.generate-btn:hover {
+  background-color: #0b7dda;
+}
+
+/* Partition styles */
+#bugTrackerPartitionContainer {
+  pointer-events: none;
+}
+
+#bugTrackerPartitionContainer * {
+  pointer-events: auto;
+}
+
+/* Make sure the body has no margin */
+body {
+  margin: 0;
+  padding: 0;
+}
+
+[data-bug-tracker-selected] {
+  outline: 2px solid red !important;
+  background-color: rgba(255, 0, 0, 0.2) !important;
+}
+
+[data-bug-tracker-selected="1"] {
+  outline-color: #ff0000 !important;
+}
+
+[data-bug-tracker-selected="2"] {
+  outline-color: #ff6600 !important;
+}
+
+.report-info {
+  margin-bottom: 20px;
+}
+
+.report-info input {
+  padding: 10px;
+  border-radius: 5px;
+  width: 100%;
+  margin-bottom: 10px;
+  border: 1px solid lightgray;
+}
+.report-info select {
+  padding: 8px;
+  border-radius: 5px;
+  width: 100%;
+}
+
+.attachment-item {
+  line-height: 25px;
+  align-items: center;
+  text-align: center;
+  background: white;
+  box-shadow: 2px 3px 21px gray;
+}
+.attachment-item img {
+  width: 100%;
+  height: 20vh;
+}
+.attachment-item span {
+  font-size: 15px;
+}
+
+/* Checkbox styling */
+/* Custom checkmark checkbox */
+.freeze-checkbox-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  margin-top: 20px;
+}
+
+.freeze-checkbox {
+  display: flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.freeze-checkbox input {
+  position: absolute;
+  opacity: 0;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  position: relative;
+  height: 20px;
+  width: 20px;
+  background-color: #f5f5f5;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.freeze-checkbox:hover .checkmark {
+  background-color: #eee;
+  border-color: #aaa;
+}
+
+.freeze-checkbox input:checked ~ .checkmark {
+  background-color: #4caf50;
+  border-color: #4caf50;
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.freeze-checkbox input:checked ~ .checkmark:after {
+  display: block;
+}
+
+.checkbox-label {
+  margin-left: 10px;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Focus state */
+.freeze-checkbox input:focus-visible ~ .checkmark {
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.3);
+  outline: none;
+}
+
+/* inputbox css */
+/* Base input styling */
+.extension-input {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 14px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+/* Focus/hover states */
+.extension-input:focus,
+.extension-input:hover {
+  border-color: #4caf50;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.1);
+}
+
+.report-info input:focus,
+.report-info input:hover {
+  border-color: #4caf50;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.1);
+}
+
+/* Active state (while clicking) */
+.extension-input:active {
+  border-color: #3d8b40; /* Darker green */
+}
+
+.report-info input:active {
+  border-color: #3d8b40; /* Darker green */
+}
+
+/* For checkboxes - matches your previous design */
+input[type="checkbox"]:focus-visible ~ .checkmark {
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.3);
+}
+
+/* Current URL Styling */
+.smart-url {
+  max-width: 90%;
+  direction: ltr;
+  color: #1ad3ff;
+  border-bottom: 1px solid #1ad3ff !important;
+  margin-left: 5px;
+  border: none;
+  max-width: 95%;
+  display: inline-block;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  direction: ltr; /* Makes the end of URL visible */
+  text-align: left;
+}
